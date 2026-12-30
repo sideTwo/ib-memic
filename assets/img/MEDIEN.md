@@ -14,7 +14,7 @@ wählt selbst das kleinste passende. Die Originale liegen **nicht** im Repo, son
 | `logo-marke.svg`, `favicon.svg` | Bildmarke: offener Planrahmen, rote Ecke, M von Memic | Vorlage von Herrn Memic (06.10.2026, PNG 803 x 379); Pixel ausgemessen und als Pfade nachgezeichnet | Herr Memic | – |
 | `og-bild.jpg` | Vorschaubild 1200 x 630 fuer WhatsApp und Google | gebaut aus Desktop/sideTwo Projekte/Website Kunden/ib-memic/_material/og-bild/index.html (Edge headless + ffmpeg) | eigene Arbeit | – |
 
-| `referenz-NN-*` | Zeichnungen zu 10 Projekten, NN = Nummer in der Referenzliste | `Referenzliste2026.pdf` von Herrn Memic (30.12.2026) | **offen:** Rechte an Ansichten und Perspektiven muss Herr Memic bestätigen | Projekte, Referenzliste |
+| `referenz-NN-*` | Zeichnungen zu 20 Projekten, NN = Nummer in der Referenzliste | `Referenzliste2026.pdf` von Herrn Memic (30.12.2026) | **offen:** Rechte an Ansichten und Perspektiven muss Herr Memic bestätigen | Projekte, Referenzliste |
 | `plan-wi-*` | Konstruktionspläne Wiesbaden-Biebrich, Projekt 67-DM/26 | `Pläne.zip` von Herrn Memic (30.12.2026), Bauherr und Bauort sind dort leer | Ingenieurbüro Memic | Projekte, Konstruktionspläne |
 | `baustelle-NN-*` | 12 Baustellenfotos aus 2025 und 2026 | `Bilder Baustelle.zip` von Herrn Memic (30.12.2026) | Herr Memic | Galerie |
 
@@ -23,7 +23,7 @@ Alle übrigen technischen Zeichnungen stehen als SVG direkt in `index.html` und 
 ## Projekte und Galerie
 
 Gebaut mit `_material/Update 2026-12/bilder-bauen.py`, dort stehen auch Ausschnitte und abgedeckte Stellen.
-Abgedeckt sind: Straßenname (Nr. 38), Hausnummern der Nachbarn (Nr. 36), Firmenname auf dem Lkw (Nr. 12).
+Abgedeckt oder abgeschnitten sind: Straßennamen (Nr. 7, 18, 28, 38, 62), Hausnummern der Nachbarn (Nr. 36), Firmenname auf dem Lkw (Nr. 12).
 Nicht verwendet: zehn `AdobeStock_*`-Dateien (keine eigenen Baustellen, Lizenz unklar), WhatsApp-Bilder
 (Urheber unklar) und Fotos von 2022 bis 2024 (Zeit vor der hauptberuflichen Selbständigkeit).
 Fotos werden ohne EXIF gespeichert, damit keine GPS-Orte online gehen.

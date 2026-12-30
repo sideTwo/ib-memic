@@ -38,7 +38,7 @@ schlaich bergermann partner und LERA (Zurückhaltung statt Werbesprache), TLC En
 | 02 | Leistungen | fünf Leistungen als aufklappbare Liste, daneben wechselnde Zeichnung |
 | 03 | Bauaufgaben | Wohnbau, Gewerbe & Industrie, Tiefbau, Bestand & Denkmal |
 | 04 | Ablauf – der Lastpfad | fünf Schritte; am großen Bildschirm baut sich die Zeichnung beim Scrollen auf |
-| 05 | Projekte | Referenzliste: Stapel mit 10 Blättern zum Durchblättern, darunter alle 67 Projekte als Liste mit Filter. Konstruktionspläne: Stapel mit 7 Plänen. Klick öffnet das Blatt im Fenster mit Lupe |
+| 05 | Projekte | Referenzliste: Stapel mit 20 Blättern zum Durchblättern, darunter alle 67 Projekte als Liste mit Filter. Konstruktionspläne: Stapel mit 7 Plänen. Klick öffnet das Blatt im Fenster mit Lupe |
 | – | Galerie | 12 Baustellenfotos als Diashow |
 | 06 | Profil | Porträt, Nachweisberechtigungen, Werdegang als Maßkette |
 | 07 | Fragen | sechs häufige Fragen (auch für Google als FAQ ausgezeichnet) |
