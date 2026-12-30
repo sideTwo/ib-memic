@@ -14,22 +14,19 @@ wählt selbst das kleinste passende. Die Originale liegen **nicht** im Repo, son
 | `logo-marke.svg`, `favicon.svg` | Bildmarke: offener Planrahmen, rote Ecke, M von Memic | Vorlage von Herrn Memic (06.10.2026, PNG 803 x 379); Pixel ausgemessen und als Pfade nachgezeichnet | Herr Memic | – |
 | `og-bild.jpg` | Vorschaubild 1200 x 630 fuer WhatsApp und Google | gebaut aus Desktop/sideTwo Projekte/Website Kunden/ib-memic/_material/og-bild/index.html (Edge headless + ffmpeg) | eigene Arbeit | – |
 
-| `plan-p0{1..4}-{1400,2800}` | Ausführungspläne P-01 bis P-04 (Dachkonstruktion, Decken über DG/OG/EG), A2, M 1:50 | Pläne von **Ingenieurbüro Memic**, Projekt 31-DM/26 (Neubau eines Dreifamilienhauses, 2026), von Bilal als Bauherr zur Verfügung gestellt | Herr Memic (Planverfasser) – Freigabe bei der Vorstellung einholen | Abschnitt „Arbeitsweise“ |
+| `referenz-NN-*` | Zeichnungen zu 10 Projekten, NN = Nummer in der Referenzliste | `Referenzliste2026.pdf` von Herrn Memic (30.12.2026) | **offen:** Rechte an Ansichten und Perspektiven muss Herr Memic bestätigen | Projekte, Referenzliste |
+| `plan-wi-*` | Konstruktionspläne Wiesbaden-Biebrich, Projekt 67-DM/26 | `Pläne.zip` von Herrn Memic (30.12.2026), Bauherr und Bauort sind dort leer | Ingenieurbüro Memic | Projekte, Konstruktionspläne |
+| `baustelle-NN-*` | 12 Baustellenfotos aus 2025 und 2026 | `Bilder Baustelle.zip` von Herrn Memic (30.12.2026) | Herr Memic | Galerie |
 
 Alle übrigen technischen Zeichnungen stehen als SVG direkt in `index.html` und sind eigene Darstellungen.
 
-## Die Ausführungspläne
+## Projekte und Galerie
 
-Die PDFs liegen unter `C:\Users\bilal\Desktop\Aktuellste Hauspläne\`. Gerendert werden sie mit
-pdf.js in Edge (4200 × 2970 px), danach baut `C:\Users\bilal\Desktop\sideTwo Projekte\Website Kunden\ib-memic\_material\plaene-bauen.sh`
-die ganzen Blätter in `1400` und `2800` px. Dazu kommen `plan-p0N-720` für den Planstapel
-(`scale=720:-2`, AVIF crf 24, WebP 88) — im Stapel `720`/`1400`, im Fenster nach Klick
-`1400`/`2800`. Die früheren Ausschnittkarten (`plaene-ausschnitte.sh`) werden nicht mehr genutzt.
-
-**Im Schriftfeld wird das Feld BAUHERR/BAUORT weiß überdeckt.** Dort stehen Namen und
-Privatadressen (auch von Hakan Altuntas), die nicht auf eine öffentliche Website gehören. Die
-geschwärzten Vorlagen liegen in `Desktop\sideTwo Projekte\Website Kunden\ib-memic\_material\Plaene\`. Neue Pläne immer durch das Skript
-schicken, nie das ungeschwärzte PDF verlinken.
+Gebaut mit `_material/Update 2026-12/bilder-bauen.py`, dort stehen auch Ausschnitte und abgedeckte Stellen.
+Abgedeckt sind: Straßenname (Nr. 38), Hausnummern der Nachbarn (Nr. 36), Firmenname auf dem Lkw (Nr. 12).
+Nicht verwendet: zehn `AdobeStock_*`-Dateien (keine eigenen Baustellen, Lizenz unklar), WhatsApp-Bilder
+(Urheber unklar) und Fotos von 2022 bis 2024 (Zeit vor der hauptberuflichen Selbständigkeit).
+Fotos werden ohne EXIF gespeichert, damit keine GPS-Orte online gehen.
 
 ## Warum „Symbolbild“ dransteht
 

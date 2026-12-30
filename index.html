@@ -34,7 +34,7 @@
 <!-- ?v= nach JEDER Änderung an style.css oder main.js hochzählen — hier, in
      impressum.html und datenschutz.html. ALL-INKL hält CSS/JS laut .htaccess
      einen Monat im Browser vor. -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-10-12-1" />
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-30-1" />
 </head>
 <body>
 
@@ -59,6 +59,7 @@
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#bauaufgaben">Bauaufgaben</a></li>
         <li><a href="#referenzen">Projekte</a></li>
+        <li><a href="#galerie">Galerie</a></li>
         <li><a href="#profil">Profil</a></li>
         <li><a href="ueber-uns.html">Das Büro</a></li>
         <li><a href="#fragen">Fragen</a></li>
@@ -581,152 +582,371 @@
 </section>
 
 
-<!-- ============ [05] REFERENZEN ============
-     Erweiterbar: Jedes Projekt besteht aus zwei Teilen, die über denselben Namen
-     (data-projekt) zusammengehören:
-       1) einem Eintrag in der Projektliste links (<li class="projekt">) und
-       2) einem Planstapel rechts (<figure class="planstapel">).
-     Vorlagen für beides stehen unten als Kommentar. Filterknöpfe für die Bereiche
-     (z. B. Massivbau, Holzbau, Stahlbau) erscheinen von selbst, sobald Projekte aus
-     mindestens zwei Bereichen da sind. Ein Stapel darf beliebig viele Blätter haben.
+<!-- ============ [05] PROJEKTE ============
+     Zwei Stapel nach der Skizze von Herrn Memic (Mail vom 30.12.2026): Referenzliste und
+     Konstruktionspläne. Das erste Blatt im HTML liegt oben, die Tafel daneben füllt main.js
+     aus den data-Angaben des obersten Blatts. Die Liste darunter ist die Referenzliste2026
+     als Text; Zeilen mit Knopf haben ein Blatt im Stapel (data-blatt = data-nr).
      Anleitung in der README unter „Ein Projekt ergänzen“. -->
 <section class="abschnitt referenzen" id="referenzen" aria-labelledby="referenzen-titel">
   <div class="shell">
-    <p class="marke">Referenzen</p>
-    <div class="referenzen__raster">
-      <div class="referenzen__text">
-        <h2 class="titel" id="referenzen-titel">Berechnet. Geplant. <span class="zweiton">Ausgeführt.</span></h2>
-        <p class="referenzen__intro">Ausgewählte Projekte geben einen Einblick in unsere Tragwerks- und Ausführungsplanung. Gezeigt werden Ausschnitte aus statischen Berechnungen, Positions-, Schal- und Bewehrungsplänen sowie konstruktive Details und Bilder aus der Bauausführung.</p>
+    <p class="marke">Projekte</p>
+    <div class="referenzen__kopf">
+      <h2 class="titel" id="referenzen-titel">Berechnet. Geplant. <span class="zweiton">Ausgeführt.</span></h2>
+      <p class="referenzen__intro">Ausgewählte Projekte geben einen Einblick in unsere Tragwerks- und Ausführungsplanung. Gezeigt werden Ausschnitte aus statischen Berechnungen, Positions-, Schal- und Bewehrungsplänen sowie konstruktive Details und Bilder aus der Bauausführung.</p>
+    </div>
 
-        <div class="projekte__filter" data-projekte-filter role="group" aria-label="Projekte nach Bereich filtern" hidden></div>
-
-        <ul class="projekte" data-projekte>
-          <li class="projekt" data-bereich="Wohnungsbau">
-            <button type="button" class="projekt__knopf" data-projekt="dreifamilienhaus" aria-pressed="true" aria-controls="stapel-dreifamilienhaus">
-              <span class="projekt__kopf"><span class="projekt__nr etikett">01</span><span class="projekt__bereich">Wohnungsbau</span></span>
-              <span class="projekt__titel">Neubau eines Dreifamilienhauses</span>
-              <span class="projekt__text">Mannheim · 2026</span>
-              <span class="projekt__daten">
-                <span><b>Tragwerk</b> Stahlbeton · Mauerwerk · Holz</span>
-                <span><b>Leistungen</b> Tragwerksplanung · Ausführungsplanung</span>
-                <span><b>Bearbeitung</b> Geschossdecken · Dachkonstruktion · konstruktive Details</span>
-              </span>
+    <div class="block" id="referenzliste">
+      <h3 class="block__titel">Referenzliste</h3>
+      <div class="block__raster" data-stapel>
+        <div class="planstapel">
+          <div class="planstapel__buehne">
+            <button type="button" class="planblatt" data-rang="1" aria-haspopup="dialog" aria-label="06 vergrößern: Neubau einer Reithalle aus Stahlleichtprofilen"
+                    data-voll="assets/img/referenz-06" data-format="1.4142" data-nr="06" data-titel="Neubau einer Reithalle aus Stahlleichtprofilen" data-kopf="Gewerbe und öffentliche Bauten" data-ort="Trebel" data-detail="Grundfläche 22,5 × 62,5 m"
+                    data-alt="Räumliches Stabmodell einer langen Stahlhalle mit gebogenen Rahmenriegeln">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-06-720.avif 720w, assets/img/referenz-06-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-06-720.webp 720w, assets/img/referenz-06-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-06-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>06</b> Trebel</span>
             </button>
-          </li>
-
-          <!-- VORLAGE Projektliste — kopieren, Kommentarzeichen entfernen, anpassen.
-               data-bereich bestimmt den Filter (Schreibweise bei allen Projekten gleich halten).
-               Geplant laut Herrn Memic (06.10.2026): 02 Stahlbau, 03 Industriebau,
-               04 Bauen im Bestand. Dafür fehlen noch Titel, Ort, Jahr und Pläne.
-          <li class="projekt" data-bereich="Stahlbau">
-            <button type="button" class="projekt__knopf" data-projekt="NAME" aria-pressed="false" aria-controls="stapel-NAME">
-              <span class="projekt__kopf"><span class="projekt__nr etikett">02</span><span class="projekt__bereich">Stahlbau</span></span>
-              <span class="projekt__titel">Titel des Projekts</span>
-              <span class="projekt__text">Jahr · kurz, was gezeigt wird</span>
+            <button type="button" class="planblatt" data-rang="2" aria-haspopup="dialog" aria-label="30 vergrößern: Umbau und Sanierung des ehemaligen Capitols zu Gewerbe und Wohnungen"
+                    data-voll="assets/img/referenz-30" data-format="1.4142" data-nr="30" data-titel="Umbau und Sanierung des ehemaligen Capitols zu Gewerbe und Wohnungen" data-kopf="Bauen im Bestand" data-ort="Schwetzingen" data-detail=""
+                    data-alt="Ansicht und Längsschnitt eines historischen Saalbaus, neue Bauteile rot, Abbruch gelb">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-30-720.avif 720w, assets/img/referenz-30-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-30-720.webp 720w, assets/img/referenz-30-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-30-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>30</b> Schwetzingen</span>
             </button>
-          </li>
-          -->
-        </ul>
+            <button type="button" class="planblatt" data-rang="3" aria-haspopup="dialog" aria-label="01 vergrößern: Neubau eines Mehrfamilienhauses mit Tiefgarage"
+                    data-voll="assets/img/referenz-01" data-format="1.4142" data-nr="01" data-titel="Neubau eines Mehrfamilienhauses mit Tiefgarage" data-kopf="Wohnungsbau" data-ort="Nürnberg" data-detail=""
+                    data-alt="Ansicht Nord eines Mehrfamilienhauses mit Wendeltreppe, die Tiefgarage grün im Schnitt">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-01-720.avif 720w, assets/img/referenz-01-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-01-720.webp 720w, assets/img/referenz-01-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-01-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>01</b> Nürnberg</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="4" aria-haspopup="dialog" aria-label="38 vergrößern: Aufstockung eines Wohnhauses"
+                    data-voll="assets/img/referenz-38" data-format="1.4142" data-nr="38" data-titel="Aufstockung eines Wohnhauses" data-kopf="Bauen im Bestand" data-ort="Mannheim" data-detail=""
+                    data-alt="Straßenansicht eines Altbaus, das neue Dachgeschoss rot hervorgehoben">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-38-720.avif 720w, assets/img/referenz-38-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-38-720.webp 720w, assets/img/referenz-38-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-38-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>38</b> Mannheim</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="12 vergrößern: Neubau von zwei Bürogebäuden mit Ausstellungsraum"
+                    data-voll="assets/img/referenz-12" data-format="1.4142" data-nr="12" data-titel="Neubau von zwei Bürogebäuden mit Ausstellungsraum" data-kopf="Gewerbe und öffentliche Bauten" data-ort="Dannstadt" data-detail=""
+                    data-alt="Perspektive von zwei Bürogebäuden mit begrünten Dächern und Solarmodulen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-12-720.avif 720w, assets/img/referenz-12-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-12-720.webp 720w, assets/img/referenz-12-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-12-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>12</b> Dannstadt</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="42 vergrößern: Umbau und Modernisierung der „Alten Mühle“ zu Wohnzwecken"
+                    data-voll="assets/img/referenz-42" data-format="1.4142" data-nr="42" data-titel="Umbau und Modernisierung der „Alten Mühle“ zu Wohnzwecken" data-kopf="Bauen im Bestand" data-ort="Bad Dürkheim" data-detail=""
+                    data-alt="Straßenansicht der Alten Mühle mit grünen Fensterläden und Hoftor">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-42-720.avif 720w, assets/img/referenz-42-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-42-720.webp 720w, assets/img/referenz-42-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-42-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>42</b> Bad Dürkheim</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="54 vergrößern: Neubau einer Technikzentrale für die Pathologie am Universitätsklinikum"
+                    data-voll="assets/img/referenz-54" data-format="1.4142" data-nr="54" data-titel="Neubau einer Technikzentrale für die Pathologie am Universitätsklinikum" data-kopf="Gewerbe und öffentliche Bauten" data-ort="Frankfurt" data-detail=""
+                    data-alt="Zwei Schnitte durch einen aufgesetzten Stahlbau mit Fachwerkträgern, neue Bauteile rot">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-54-720.avif 720w, assets/img/referenz-54-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-54-720.webp 720w, assets/img/referenz-54-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-54-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>54</b> Frankfurt</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="02 vergrößern: Neubau eines Einfamilienhauses mit Garage in Holzbauweise"
+                    data-voll="assets/img/referenz-02" data-format="1.4142" data-nr="02" data-titel="Neubau eines Einfamilienhauses mit Garage in Holzbauweise" data-kopf="Wohnungsbau" data-ort="Carlsberg" data-detail=""
+                    data-alt="Perspektive eines Einfamilienhauses mit Walmdach, großer Verglasung und Garage">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-02-720.avif 720w, assets/img/referenz-02-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-02-720.webp 720w, assets/img/referenz-02-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-02-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>02</b> Carlsberg</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="36 vergrößern: Umbau eines Dreiseitenhofs mit Scheune zu 18 Wohneinheiten"
+                    data-voll="assets/img/referenz-36" data-format="1.4142" data-nr="36" data-titel="Umbau eines Dreiseitenhofs mit Scheune zu 18 Wohneinheiten" data-kopf="Bauen im Bestand" data-ort="Seckenheim" data-detail=""
+                    data-alt="Ansichten und Längsschnitt eines Dreiseitenhofs mit Fachwerkscheune">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-36-720.avif 720w, assets/img/referenz-36-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-36-720.webp 720w, assets/img/referenz-36-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-36-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>36</b> Seckenheim</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="37 vergrößern: Umnutzung des ehemaligen AOK-Verwaltungsgebäudes zu Wohnungen"
+                    data-voll="assets/img/referenz-37" data-format="1.4142" data-nr="37" data-titel="Umnutzung des ehemaligen AOK-Verwaltungsgebäudes zu Wohnungen" data-kopf="Bauen im Bestand" data-ort="Heidelberg" data-detail=""
+                    data-alt="Straßenansicht eines Verwaltungsgebäudes mit Natursteinfassade und roten Fenstern">
+              <picture>
+                <source type="image/avif" srcset="assets/img/referenz-37-720.avif 720w, assets/img/referenz-37-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/referenz-37-720.webp 720w, assets/img/referenz-37-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/referenz-37-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>37</b> Heidelberg</span>
+            </button>
+          </div>
+        </div>
+          <div class="tafel" data-tafel>
+            <div class="tafel__text" aria-live="polite">
+              <p class="tafel__kopf" data-t-kopf>Gewerbe und öffentliche Bauten</p>
+              <p class="tafel__titel" data-t-titel>Neubau einer Reithalle aus Stahlleichtprofilen</p>
+              <p class="tafel__ort"><span data-t-ort>Trebel</span></p>
+              <p class="tafel__detail" data-t-detail>Grundfläche 22,5 × 62,5 m</p>
+            </div>
+            <div class="tafel__leiste">
+              <button type="button" class="planfenster__knopf" data-stapel-schritt="-1" aria-label="Vorheriges Blatt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <button type="button" class="planfenster__knopf" data-stapel-schritt="1" aria-label="Nächstes Blatt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <span class="tafel__zahl"><b data-t-zahl>1</b> / 10</span>
+            </div>
+          </div>
       </div>
 
-      <div class="referenzen__plaene">
-        <!-- Planstapel: Die Blätter liegen wie Papier übereinander. Das oberste steht
-             im HTML zuletzt. Beim Überfahren fächern sie auf, ein Klick öffnet das Blatt. -->
-        <figure class="planstapel" id="stapel-dreifamilienhaus" data-projekt="dreifamilienhaus" aria-labelledby="stapel-dreifamilienhaus-text">
-          <div class="planstapel__buehne">
-            <button type="button" class="planblatt" aria-haspopup="dialog" aria-label="Plan P-04 öffnen: Decke über dem Erdgeschoss"
-                    data-voll="assets/img/plan-p04" data-nr="P-04" data-titel="Decke über dem Erdgeschoss (Pos. 100) – Deckenplan, Details · M 1:50"
-                    data-alt="Ausführungsplan P-04: Deckenplan über dem Erdgeschoss, Position 100, im Maßstab 1:50 mit Garage, Sturz- und Wanddetails">
-              <picture>
-                <source type="image/avif" srcset="assets/img/plan-p04-720.avif 720w, assets/img/plan-p04-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <source type="image/webp" srcset="assets/img/plan-p04-720.webp 720w, assets/img/plan-p04-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <img src="assets/img/plan-p04-720.jpg" srcset="assets/img/plan-p04-720.jpg 720w, assets/img/plan-p04-1400.jpg 1400w" sizes="(max-width: 900px) 72vw, 520px"
-                     width="720" height="510" loading="lazy" decoding="async" alt="" />
-              </picture>
-              <span class="planblatt__etikett"><b>P-04</b> Decke über EG</span>
-            </button>
-            <button type="button" class="planblatt" aria-haspopup="dialog" aria-label="Plan P-03 öffnen: Decke über dem Obergeschoss"
-                    data-voll="assets/img/plan-p03" data-nr="P-03" data-titel="Decke über dem Obergeschoss (Pos. 200) – Deckenplan, Details · M 1:50"
-                    data-alt="Ausführungsplan P-03: Deckenplan über dem Obergeschoss, Position 200, im Maßstab 1:50 mit Wand- und Sturzdetails, Mauerwerkstabellen und Balkonanschluss">
-              <picture>
-                <source type="image/avif" srcset="assets/img/plan-p03-720.avif 720w, assets/img/plan-p03-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <source type="image/webp" srcset="assets/img/plan-p03-720.webp 720w, assets/img/plan-p03-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <img src="assets/img/plan-p03-720.jpg" srcset="assets/img/plan-p03-720.jpg 720w, assets/img/plan-p03-1400.jpg 1400w" sizes="(max-width: 900px) 72vw, 520px"
-                     width="720" height="510" loading="lazy" decoding="async" alt="" />
-              </picture>
-              <span class="planblatt__etikett"><b>P-03</b> Decke über OG</span>
-            </button>
-            <button type="button" class="planblatt" aria-haspopup="dialog" aria-label="Plan P-02 öffnen: Decke über dem Dachgeschoss"
-                    data-voll="assets/img/plan-p02" data-nr="P-02" data-titel="Decke über dem Dachgeschoss (Pos. 300) – Deckenplan, Schnitte · M 1:50"
-                    data-alt="Ausführungsplan P-02: Deckenplan über dem Dachgeschoss, Position 300, im Maßstab 1:50 mit Ringbalken sowie den Schnitten 1-1 und 2-2">
-              <picture>
-                <source type="image/avif" srcset="assets/img/plan-p02-720.avif 720w, assets/img/plan-p02-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <source type="image/webp" srcset="assets/img/plan-p02-720.webp 720w, assets/img/plan-p02-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <img src="assets/img/plan-p02-720.jpg" srcset="assets/img/plan-p02-720.jpg 720w, assets/img/plan-p02-1400.jpg 1400w" sizes="(max-width: 900px) 72vw, 520px"
-                     width="720" height="510" loading="lazy" decoding="async" alt="" />
-              </picture>
-              <span class="planblatt__etikett"><b>P-02</b> Decke über DG</span>
-            </button>
-            <button type="button" class="planblatt" aria-haspopup="dialog" aria-label="Plan P-01 öffnen: Dachkonstruktion"
-                    data-voll="assets/img/plan-p01" data-nr="P-01" data-titel="Dachkonstruktion – Grundriss, Querschnitt, Details · M 1:50"
-                    data-alt="Ausführungsplan P-01: Grundriss der Dachkonstruktion im Maßstab 1:50 mit Sparren, Pfetten und Holzstützen, dazu ein Querschnitt und zwei Anschlussdetails">
-              <picture>
-                <source type="image/avif" srcset="assets/img/plan-p01-720.avif 720w, assets/img/plan-p01-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <source type="image/webp" srcset="assets/img/plan-p01-720.webp 720w, assets/img/plan-p01-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <img src="assets/img/plan-p01-720.jpg" srcset="assets/img/plan-p01-720.jpg 720w, assets/img/plan-p01-1400.jpg 1400w" sizes="(max-width: 900px) 72vw, 520px"
-                     width="720" height="510" loading="lazy" decoding="async" alt="" />
-              </picture>
-              <span class="planblatt__etikett"><b>P-01</b> Dachkonstruktion</span>
-            </button>
-          </div>
-          <figcaption class="planstapel__text" id="stapel-dreifamilienhaus-text">
-            <span>Neubau eines Dreifamilienhauses · Pläne P-01 bis P-04</span>
-            <span class="planstapel__hinweis">Blatt anklicken zum Ansehen. Angaben zum Bauherrn sind unkenntlich gemacht.</span>
-          </figcaption>
-        </figure>
-
-        <!-- VORLAGE Planstapel — kopieren, Kommentarzeichen entfernen, anpassen.
-             Ein <button class="planblatt"> pro Blatt; das oberste Blatt kommt zuletzt.
-             Neues Projekt mit hidden, damit beim Laden nur das erste Projekt zu sehen ist.
-        <figure class="planstapel" id="stapel-NAME" data-projekt="NAME" aria-labelledby="stapel-NAME-text" hidden>
-          <div class="planstapel__buehne">
-            <button type="button" class="planblatt" aria-haspopup="dialog" aria-label="Plan S-01 öffnen: Hallenrahmen"
-                    data-voll="assets/img/plan-NAME-s01" data-nr="S-01" data-titel="Hallenrahmen – Ansicht und Details · M 1:50"
-                    data-alt="Beschreibung des ganzen Blatts für Vorleseprogramme">
-              <picture>
-                <source type="image/avif" srcset="assets/img/plan-NAME-s01-720.avif 720w, assets/img/plan-NAME-s01-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <source type="image/webp" srcset="assets/img/plan-NAME-s01-720.webp 720w, assets/img/plan-NAME-s01-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
-                <img src="assets/img/plan-NAME-s01-720.jpg" srcset="assets/img/plan-NAME-s01-720.jpg 720w, assets/img/plan-NAME-s01-1400.jpg 1400w" sizes="(max-width: 900px) 72vw, 520px"
-                     width="720" height="510" loading="lazy" decoding="async" alt="" />
-              </picture>
-              <span class="planblatt__etikett"><b>S-01</b> Hallenrahmen</span>
-            </button>
-          </div>
-          <figcaption class="planstapel__text" id="stapel-NAME-text">
-            <span>Titel des Projekts · Pläne S-01 bis S-0X</span>
-            <span class="planstapel__hinweis">Blatt anklicken zum Ansehen.</span>
-          </figcaption>
-        </figure>
-        -->
+      <div class="liste67" data-liste>
+        <div class="projekte__filter" data-liste-filter role="group" aria-label="Projekte nach Bereich filtern" hidden></div>
+        <ol class="liste67__zeilen" id="liste67-zeilen">
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">01</span><button type="button" class="liste67__knopf" data-blatt="01">Neubau eines Mehrfamilienhauses mit Tiefgarage<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Nürnberg</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">02</span><button type="button" class="liste67__knopf" data-blatt="02">Neubau eines Einfamilienhauses mit Garage in Holzbauweise<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Carlsberg</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">03</span><span>Neubau eines Mehrfamilienhauses mit Tiefgarage</span><span class="liste67__ort">St. Leon-Rot</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">04</span><span>Umbau und Sanierung eines Mehrfamilienhauses</span><span class="liste67__ort">Neustadt</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">05</span><span>Neubau eines Mehrfamilienhauses mit Keller und Hofgebäude</span><span class="liste67__ort">Mannheim</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">06</span><button type="button" class="liste67__knopf" data-blatt="06">Neubau einer Reithalle aus Stahlleichtprofilen<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Trebel</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">07</span><span>Umbau und Erweiterung eines Bürokomplexes mit Außenanlagen</span><span class="liste67__ort">Frankfurt</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">08</span><span>Neubau eines Studentenwohnhauses mit Tiefgarage</span><span class="liste67__ort">Leimen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">09</span><span>Neubau eines Mehrfamilienhauses mit Keller</span><span class="liste67__ort">Rauenberg</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">10</span><span>Neubau von drei Mehrfamilienhäusern mit Tiefgarage</span><span class="liste67__ort">Ziegelhausen</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">11</span><span>Neubau einer Lagerhalle aus Stahlleichtprofilen</span><span class="liste67__ort">Genthin</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">12</span><button type="button" class="liste67__knopf" data-blatt="12">Neubau von zwei Bürogebäuden mit Ausstellungsraum<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Dannstadt</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">13</span><span>Neubau einer Werkhalle mit Betriebswohnung und Büro</span><span class="liste67__ort">Mannheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">14</span><span>Neubau eines Mehrfamilienhauses mit Keller</span><span class="liste67__ort">Wiesbaden</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">15</span><span>Umbau und Sanierung eines Wohn- und Geschäftsgebäudes</span><span class="liste67__ort">Speyer</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">16</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Wiesenbach</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">17</span><span>Neubau einer Seniorenwohnanlage</span><span class="liste67__ort">Wachenheim</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">18</span><span>Umnutzung und Sanierung einer ehemaligen Schule zu Wohnungen</span><span class="liste67__ort">Kindenheim</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">19</span><span>Aufstockung und Sanierung eines Mehrfamilienhauses</span><span class="liste67__ort">Münster</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">20</span><span>Neubau von zwei Doppelhäusern</span><span class="liste67__ort">Olching</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">21</span><span>Aufstockung eines Wohnhauses auf fünf Wohneinheiten</span><span class="liste67__ort">Ludwigshafen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">22</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Renningen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">23</span><span>Neubau von vier Doppelhaushälften</span><span class="liste67__ort">Schwetzingen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">24</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Schwetzingen</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">25</span><span>Aufstockung eines Mehrfamilienhauses</span><span class="liste67__ort">Wiesbaden</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">26</span><span>Neubau eines Einfamilienhauses</span><span class="liste67__ort">Biblis</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">27</span><span>Neubau eines Doppelhauses mit Garagen</span><span class="liste67__ort">Otterfing</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">28</span><span>Neubau eines Mehrfamilienhauses mit Tiefgarage</span><span class="liste67__ort">Neckarwestheim</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">29</span><span>Neubau einer Kita mit Wohnungen</span><span class="liste67__ort">Höpfigheim</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">30</span><button type="button" class="liste67__knopf" data-blatt="30">Umbau und Sanierung des ehemaligen Capitols zu Gewerbe und Wohnungen<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Schwetzingen</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">31</span><span>Umbau einer Scheune zu drei Wohneinheiten</span><span class="liste67__ort">Schwetzingen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">32</span><span>Neubau von zwei Doppelhäusern</span><span class="liste67__ort">München</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">33</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Fürstenfeldbruck</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">34</span><span>Neubau von zwei Doppelhaushälften</span><span class="liste67__ort">Einhausen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">35</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Weinheim</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">36</span><button type="button" class="liste67__knopf" data-blatt="36">Umbau eines Dreiseitenhofs mit Scheune zu 18 Wohneinheiten<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Seckenheim</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">37</span><button type="button" class="liste67__knopf" data-blatt="37">Umnutzung des ehemaligen AOK-Verwaltungsgebäudes zu Wohnungen<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Heidelberg</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">38</span><button type="button" class="liste67__knopf" data-blatt="38">Aufstockung eines Wohnhauses<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Mannheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">39</span><span>Neubau eines Wohnhauses mit Garage</span><span class="liste67__ort">Ludwigshafen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">40</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Seckenheim</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">41</span><span>Neubau von Garagenanlagen aus Stahlleichtprofilen</span><span class="liste67__ort">Bielefeld</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">42</span><button type="button" class="liste67__knopf" data-blatt="42">Umbau und Modernisierung der „Alten Mühle“ zu Wohnzwecken<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Bad Dürkheim</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">43</span><span>Aufstockung und Umbau eines Einfamilienhauses</span><span class="liste67__ort">Schwetzingen</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">44</span><span>Neubau einer Wohnanlage mit fünf Zweifamilienhäusern</span><span class="liste67__ort">Lautertal-Gadernheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">45</span><span>Neubau eines Einfamilienhauses</span><span class="liste67__ort">Lampertheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">46</span><span>Neubau eines Wohnhauses</span><span class="liste67__ort">Lorsch</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">47</span><span>Neubau von zwei Einfamilienhäusern</span><span class="liste67__ort">Lampertheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">48</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Heppenheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">49</span><span>Neubau eines Mehrfamilienhauses mit Tiefgarage</span><span class="liste67__ort">Mannheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">50</span><span>Neubau eines Mehrfamilienhauses mit Tiefgarage</span><span class="liste67__ort">Neckarsulm</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">51</span><span>Neubau von drei Einfamilienhäusern</span><span class="liste67__ort">Mannheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">52</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Worms</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">53</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Lorsch</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">54</span><button type="button" class="liste67__knopf" data-blatt="54">Neubau einer Technikzentrale für die Pathologie am Universitätsklinikum<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="liste67__ort">Frankfurt</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">55</span><span>Umbau einer alten Scheune zum Wohngebäude</span><span class="liste67__ort">Eppelheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">56</span><span>Neubau eines Dreifamilienhauses</span><span class="liste67__ort">Bürstadt</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">57</span><span>Neubau eines Wohngebäudes</span><span class="liste67__ort">Bad Rappenau</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">58</span><span>Neubau einer Stahlbühne in einer Lagerhalle</span><span class="liste67__ort">Bürstadt</span></li>
+          <li data-bereich="Gewerbe und öffentliche Bauten"><span class="liste67__nr">59</span><span>Neubau einer Stahlhalle</span><span class="liste67__ort">Karlsfeld</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">60</span><span>Neubau eines Gebäudes für eine Wohngemeinschaft</span><span class="liste67__ort">Heinsberg</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">61</span><span>Neubau von zwei Mehrfamilienhäusern mit Tiefgarage</span><span class="liste67__ort">Wiesbaden-Biebrich</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">62</span><span>Neubau von zwei Doppelhäusern</span><span class="liste67__ort">Hohenbrunn</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">63</span><span>Neubau von zwei Dreifamilienhäusern</span><span class="liste67__ort">München</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">64</span><span>Neubau eines Einfamilienhauses</span><span class="liste67__ort">Rimbach</span></li>
+          <li data-bereich="Bauen im Bestand"><span class="liste67__nr">65</span><span>Umbau und Sanierung eines Bestandsgebäudes</span><span class="liste67__ort">Weinheim</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">66</span><span>Neubau eines Mehrfamilienhauses</span><span class="liste67__ort">Karlsbad</span></li>
+          <li data-bereich="Wohnungsbau"><span class="liste67__nr">67</span><span>Neubau eines Einfamilienhauses mit Garage</span><span class="liste67__ort">Billigheim-Ingenheim</span></li>
+        </ol>
+        <button type="button" class="btn btn--linie liste67__mehr" data-liste-mehr aria-controls="liste67-zeilen" aria-expanded="false" hidden>Alle Projekte zeigen</button>
       </div>
     </div>
 
-    <!-- Ganzes Planblatt im Fenster. Das große Bild lädt erst beim Öffnen. -->
+    <div class="block" id="konstruktionsplaene">
+      <h3 class="block__titel">Konstruktionspläne</h3>
+      <div class="block__raster block__raster--gedreht" data-stapel>
+        <div class="planstapel">
+          <div class="planstapel__buehne">
+            <button type="button" class="planblatt" data-rang="1" aria-haspopup="dialog" aria-label="P-04-A vergrößern: Decke über dem Erdgeschoss, Haus A"
+                    data-voll="assets/img/plan-wi-04-a" data-format="1.4157" data-nr="P-04-A" data-titel="Decke über dem Erdgeschoss, Haus A" data-kopf="P-04-A" data-ort="" data-detail="Grundriss, Schnitte und Details · M 1:50/25"
+                    data-alt="Deckenplan über dem Erdgeschoss mit Wänden, Bemaßung und Anschlussdetails">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-04-a-720.avif 720w, assets/img/plan-wi-04-a-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-04-a-720.webp 720w, assets/img/plan-wi-04-a-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-04-a-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-04-A</b> Decke über EG</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="2" aria-haspopup="dialog" aria-label="P-10 vergrößern: Bewehrungsplan der Decke über der Tiefgarage"
+                    data-voll="assets/img/plan-wi-10" data-format="2.0737" data-nr="P-10" data-titel="Bewehrungsplan der Decke über der Tiefgarage" data-kopf="P-10" data-ort="" data-detail="Untere und obere Bewehrung · M 1:50/25"
+                    data-alt="Bewehrungsplan der Tiefgaragendecke, untere und obere Lage übereinander">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-10-720.avif 720w, assets/img/plan-wi-10-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-10-720.webp 720w, assets/img/plan-wi-10-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-10-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-10</b> Bewehrung Tiefgarage</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="3" aria-haspopup="dialog" aria-label="P-14 vergrößern: Gründung"
+                    data-voll="assets/img/plan-wi-14" data-format="1.8528" data-nr="P-14" data-titel="Gründung" data-kopf="P-14" data-ort="" data-detail="Grundriss, Schnitte und Details · M 1:50/25"
+                    data-alt="Gründungsplan mit Fundamenten, Bodenplatte und Schnitten">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-14-720.avif 720w, assets/img/plan-wi-14-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-14-720.webp 720w, assets/img/plan-wi-14-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-14-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-14</b> Gründung</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="4" aria-haspopup="dialog" aria-label="P-12 vergrößern: Bewehrungsplan der Fundamente"
+                    data-voll="assets/img/plan-wi-12" data-format="1.8528" data-nr="P-12" data-titel="Bewehrungsplan der Fundamente" data-kopf="P-12" data-ort="" data-detail="Teil 2 · M 1:50/25"
+                    data-alt="Bewehrungsplan der Fundamente und der Bodenplatte">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-12-720.avif 720w, assets/img/plan-wi-12-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-12-720.webp 720w, assets/img/plan-wi-12-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-12-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-12</b> Bewehrung Fundamente</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="P-09 vergrößern: Bewehrungsplan der Unterzüge über der Tiefgarage"
+                    data-voll="assets/img/plan-wi-09" data-format="1.4134" data-nr="P-09" data-titel="Bewehrungsplan der Unterzüge über der Tiefgarage" data-kopf="P-09" data-ort="" data-detail="Teil 1 · M 1:50/25"
+                    data-alt="Positionsplan und Bewehrung der Unterzüge mit Querschnitten">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-09-720.avif 720w, assets/img/plan-wi-09-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-09-720.webp 720w, assets/img/plan-wi-09-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-09-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-09</b> Unterzüge</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="P-13 vergrößern: Decke über der Tiefgarage"
+                    data-voll="assets/img/plan-wi-13" data-format="1.8528" data-nr="P-13" data-titel="Decke über der Tiefgarage" data-kopf="P-13" data-ort="" data-detail="Grundriss, Schnitte und Details · M 1:50/25"
+                    data-alt="Deckenplan über der Tiefgarage mit Achsen, Bemaßung und Schnitten">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-13-720.avif 720w, assets/img/plan-wi-13-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-13-720.webp 720w, assets/img/plan-wi-13-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-13-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-13</b> Decke über Tiefgarage</span>
+            </button>
+            <button type="button" class="planblatt" data-rang="5" aria-haspopup="dialog" aria-label="P-08-A vergrößern: Bewehrungsplan der Decke über dem Erdgeschoss, Haus A"
+                    data-voll="assets/img/plan-wi-08-a" data-format="2.3483" data-nr="P-08-A" data-titel="Bewehrungsplan der Decke über dem Erdgeschoss, Haus A" data-kopf="P-08-A" data-ort="" data-detail="Grundriss und Schnitte · M 1:50/25"
+                    data-alt="Bewehrungsplan der Decke über dem Erdgeschoss mit Schnitten">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plan-wi-08-a-720.avif 720w, assets/img/plan-wi-08-a-1400.avif 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <source type="image/webp" srcset="assets/img/plan-wi-08-a-720.webp 720w, assets/img/plan-wi-08-a-1400.webp 1400w" sizes="(max-width: 900px) 72vw, 520px" />
+                <img src="assets/img/plan-wi-08-a-720.jpg" width="720" height="509" loading="lazy" decoding="async" alt="" />
+              </picture>
+              <span class="planblatt__etikett"><b>P-08-A</b> Bewehrung Decke EG</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <p class="block__projekt">Zwei Mehrfamilienhäuser mit 6 und 9 Wohneinheiten und gemeinsamer Tiefgarage mit 13 Stellplätzen in Wiesbaden-Biebrich, 2026.</p>
+          <div class="tafel" data-tafel>
+            <div class="tafel__text" aria-live="polite">
+              <p class="tafel__kopf" data-t-kopf>P-04-A</p>
+              <p class="tafel__titel" data-t-titel>Decke über dem Erdgeschoss, Haus A</p>
+              <p class="tafel__ort"><span data-t-ort></span></p>
+              <p class="tafel__detail" data-t-detail>Grundriss, Schnitte und Details · M 1:50/25</p>
+            </div>
+            <div class="tafel__leiste">
+              <button type="button" class="planfenster__knopf" data-stapel-schritt="-1" aria-label="Vorheriges Blatt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <button type="button" class="planfenster__knopf" data-stapel-schritt="1" aria-label="Nächstes Blatt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <span class="tafel__zahl"><b data-t-zahl>1</b> / 7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ganzes Blatt im Fenster. Das große Bild lädt erst beim Öffnen. -->
     <dialog class="planfenster" id="planfenster" aria-labelledby="planfenster-titel">
       <div class="planfenster__kopf">
-        <p class="planfenster__titel" id="planfenster-titel"><b data-pf-nr>P-01</b> <span data-pf-titel></span></p>
+        <p class="planfenster__titel" id="planfenster-titel"><b data-pf-nr></b> <span data-pf-titel></span></p>
         <div class="planfenster__knoepfe">
-          <a class="planfenster__gross" data-pf-link href="assets/img/plan-p01-2800.jpg" target="_blank" rel="noopener">Volle Größe ↗</a>
+          <a class="planfenster__gross" data-pf-link href="assets/img/referenz-06-riesig.webp" target="_blank" rel="noopener">Volle Größe ↗</a>
           <button type="button" class="planfenster__knopf" data-pf-schritt="-1" aria-label="Vorheriges Blatt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <button type="button" class="planfenster__knopf" data-pf-schritt="1" aria-label="Nächstes Blatt"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <button type="button" class="planfenster__knopf" data-pf-zu aria-label="Schließen"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </div>
       </div>
       <div class="planfenster__rahmen">
-        <img data-pf-bild alt="" width="1400" height="990" decoding="async" />
+        <img data-pf-bild alt="" width="1800" height="1273" decoding="async" />
         <span class="lupe" aria-hidden="true"></span>
       </div>
     </dialog>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============
+     Baustellenfotos von Herrn Memic (Mail vom 30.12.2026) als Diashow. Große Bilder lädt
+     main.js einzeln nach. Neues Bild: Zeile in der Leiste ergänzen, Bilder baut
+     _material/Update 2026-12/bilder-bauen.py. -->
+<section class="abschnitt galerie dunkel" id="galerie" aria-labelledby="galerie-titel">
+  <div class="shell">
+    <p class="marke">Galerie</p>
+    <h2 class="titel" id="galerie-titel">Vom Plan <span class="zweiton">auf die Baustelle.</span></h2>
+    <div class="diashow" data-diashow role="group" aria-roledescription="Diashow" aria-label="Bilder von Baustellen">
+      <div class="diashow__buehne" data-ds-buehne>
+        <picture class="diashow__bild is-da">
+          <source type="image/avif" srcset="assets/img/baustelle-01-900.avif 900w, assets/img/baustelle-01-1800.avif 1800w" sizes="(max-width: 1400px) 94vw, 1320px" />
+          <source type="image/webp" srcset="assets/img/baustelle-01-900.webp 900w, assets/img/baustelle-01-1800.webp 1800w" sizes="(max-width: 1400px) 94vw, 1320px" />
+          <img src="assets/img/baustelle-01-900.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Bewehrung einer Bodenplatte" />
+        </picture>
+      </div>
+      <div class="diashow__leiste">
+        <p class="diashow__text"><b><span data-ds-zahl>1</span> / 12</b> <span data-ds-text>Bewehrung einer Bodenplatte</span></p>
+        <div class="diashow__knoepfe">
+          <button type="button" class="planfenster__knopf" data-ds-pause aria-label="Diashow anhalten" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path class="ds-halt" d="M4.5 2.5v9M9.5 2.5v9" fill="none" stroke="currentColor" stroke-width="2"/><path class="ds-los" d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+          <button type="button" class="planfenster__knopf" data-ds-schritt="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button type="button" class="planfenster__knopf" data-ds-schritt="1" aria-label="Nächstes Bild"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+      <ul class="diashow__klein-reihe" data-ds-reihe>
+        <li><a class="diashow__klein" href="assets/img/baustelle-01-1800.webp" data-bild="assets/img/baustelle-01" data-text="Bewehrung einer Bodenplatte" aria-current="true"><img src="assets/img/baustelle-01-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Bewehrung einer Bodenplatte" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-02-1800.webp" data-bild="assets/img/baustelle-02" data-text="Dachstuhl im Rohbau"><img src="assets/img/baustelle-02-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Dachstuhl im Rohbau" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-03-1800.webp" data-bild="assets/img/baustelle-03" data-text="Wandbewehrung in der Baugrube"><img src="assets/img/baustelle-03-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Wandbewehrung in der Baugrube" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-04-1800.webp" data-bild="assets/img/baustelle-04" data-text="Stahlträger über Bruchsteinmauerwerk"><img src="assets/img/baustelle-04-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Stahlträger über Bruchsteinmauerwerk" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-05-1800.webp" data-bild="assets/img/baustelle-05" data-text="Dachtragwerk im Bestand"><img src="assets/img/baustelle-05-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Dachtragwerk im Bestand" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-06-1800.webp" data-bild="assets/img/baustelle-06" data-text="Unterzüge und Decke vor dem Betonieren"><img src="assets/img/baustelle-06-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Unterzüge und Decke vor dem Betonieren" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-07-1800.webp" data-bild="assets/img/baustelle-07" data-text="Aufrichten eines Dachstuhls"><img src="assets/img/baustelle-07-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Aufrichten eines Dachstuhls" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-08-1800.webp" data-bild="assets/img/baustelle-08" data-text="Fachwerk mit ergänzten Hölzern"><img src="assets/img/baustelle-08-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Fachwerk mit ergänzten Hölzern" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-09-1800.webp" data-bild="assets/img/baustelle-09" data-text="Schalung und Bewehrung im Fundament"><img src="assets/img/baustelle-09-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Schalung und Bewehrung im Fundament" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-10-1800.webp" data-bild="assets/img/baustelle-10" data-text="Betontreppe im Rohbau"><img src="assets/img/baustelle-10-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Betontreppe im Rohbau" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-11-1800.webp" data-bild="assets/img/baustelle-11" data-text="Dachstuhl eines Altbaus"><img src="assets/img/baustelle-11-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Dachstuhl eines Altbaus" /></a></li>
+        <li><a class="diashow__klein" href="assets/img/baustelle-12-1800.webp" data-bild="assets/img/baustelle-12" data-text="Bewehrungslagen aus der Nähe"><img src="assets/img/baustelle-12-320.webp" width="320" height="213" loading="lazy" decoding="async" alt="Bewehrungslagen aus der Nähe" /></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -884,6 +1104,7 @@
         <a href="#leistungen">Leistungen</a>
         <a href="#bauaufgaben">Bauaufgaben</a>
         <a href="#referenzen">Projekte</a>
+        <a href="#galerie">Galerie</a>
         <a href="#profil">Profil</a>
         <a href="#fragen">Fragen</a>
       </nav>
@@ -905,7 +1126,7 @@
   <div class="fuss__wort" aria-hidden="true">Memic</div>
 </footer>
 
-<script src="assets/js/main.js?v=2026-10-12-1"></script>
+<script src="assets/js/main.js?v=2026-12-30-1"></script>
 
 <script type="application/ld+json">
 {

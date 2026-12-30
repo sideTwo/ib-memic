@@ -38,7 +38,8 @@ schlaich bergermann partner und LERA (Zurückhaltung statt Werbesprache), TLC En
 | 02 | Leistungen | fünf Leistungen als aufklappbare Liste, daneben wechselnde Zeichnung |
 | 03 | Bauaufgaben | Wohnbau, Gewerbe & Industrie, Tiefbau, Bestand & Denkmal |
 | 04 | Ablauf – der Lastpfad | fünf Schritte; am großen Bildschirm baut sich die Zeichnung beim Scrollen auf |
-| 05 | Referenzen | Projektliste links (mit Bereichsfiltern, sobald es mehrere Bereiche gibt), rechts der Planstapel des gewählten Projekts (fächert beim Überfahren auf, Klick öffnet das Blatt im Fenster mit Lupe) |
+| 05 | Projekte | Referenzliste: Stapel mit 10 Blättern zum Durchblättern, darunter alle 67 Projekte als Liste mit Filter. Konstruktionspläne: Stapel mit 7 Plänen. Klick öffnet das Blatt im Fenster mit Lupe |
+| – | Galerie | 12 Baustellenfotos als Diashow |
 | 06 | Profil | Porträt, Nachweisberechtigungen, Werdegang als Maßkette |
 | 07 | Fragen | sechs häufige Fragen (auch für Google als FAQ ausgezeichnet) |
 | 08 | Kontakt | Anfrageformular (öffnet E-Mail), Telefon, Adresse |
@@ -120,20 +121,16 @@ hochzählen — ALL-INKL lässt CSS und JS einen Monat im Browser liegen.
 **Ohne JavaScript** und bei „Bewegung reduzieren“ ist alles vollständig sichtbar: Die
 Zeichnungen stehen fertig da, der Lastpfad ist ein normaler Abschnitt.
 
-### Ein Projekt ergänzen (Referenzen)
+### Ein Projekt ergänzen (Projekte)
 
-Jedes Projekt besteht aus zwei Teilen in `index.html`, verbunden über denselben Namen
-(`data-projekt`, z. B. `halle-walldorf`). Für beides steht eine auskommentierte **VORLAGE** direkt
-im Abschnitt „Referenzen“.
+Alles steht in `index.html` im Abschnitt „Projekte“.
 
-1. **Pläne vorbereiten:** PDFs rendern und Bauherr/Adresse im Schriftfeld überdecken wie in
-   `assets/img/MEDIEN.md` beschrieben. Das Schriftfeld sitzt bei jedem Büro woanders — die
-   Koordinaten fürs Überdecken jedes Mal neu bestimmen und das Ergebnis ansehen.
-2. **Bilder bauen:** je Blatt `plan-NAME-NN-720`, `-1400` und `-2800` in AVIF, WebP und JPEG
-   (2800 nur WebP und JPEG nötig).
-3. **Listeneintrag:** VORLAGE Projektliste kopieren. `data-bereich` bestimmt den Filter —
-   Schreibweise bei allen Projekten gleich halten (Massivbau, Holzbau, Stahlbau …).
-4. **Planstapel:** VORLAGE Planstapel kopieren, ein `<button class="planblatt">` pro Blatt, das
-   oberste Blatt zuletzt, `hidden` am `<figure>` stehen lassen.
-5. Ab zwei verschiedenen Bereichen erscheinen die Filterknöpfe von selbst. Die Blattzahl pro
-   Stapel ist frei; im Fenster wird nur innerhalb des gewählten Projekts geblättert.
+1. **Nur Text:** in der Liste `liste67__zeilen` eine Zeile `<li data-bereich="…">` kopieren. Die
+   Schreibweise des Bereichs muss zu den anderen passen, daraus entstehen Filter und Zahlen.
+2. **Mit Blatt im Stapel:** Bild in `_material/Update 2026-12/bilder-bauen.py` ergänzen und das Skript
+   laufen lassen. Dann einen `<button class="planblatt">` kopieren und die `data-`Angaben anpassen
+   (`data-format` = Breite durch Höhe des großen Bilds). In der Liste aus dem `<span>` einen Knopf mit
+   `data-blatt` machen, gleiche Nummer wie `data-nr`. Die Gesamtzahl neben den Pfeilen steht im HTML.
+3. **Vorher abdecken:** Bauherr, Straßennamen, Hausnummern und Firmennamen. Das Ergebnis ansehen.
+4. **Galerie:** Zeile in `diashow__klein-reihe` ergänzen, Bild über dasselbe Skript bauen. Keine Stockfotos.
+

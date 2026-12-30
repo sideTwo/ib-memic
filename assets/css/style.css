@@ -369,6 +369,11 @@ address { font-style: normal; }
   .nav__liste { gap: .85rem; }
   .nav__liste a { font-size: .9rem; }
 }
+/* Mit „Galerie“ sind es acht Punkte. Bis 1080 px passt der Knopf nicht mehr daneben,
+   „Kontakt“ steht dort ohnehin im Menü. */
+@media (min-width: 901px) and (max-width: 1080px) {
+  .nav:has(a[href="#galerie"]) ~ .kopf__cta { display: none; }
+}
 @media (min-width: 1081px) and (max-width: 1240px) {
   .kopf__in { gap: 1rem; }
 }
@@ -1029,83 +1034,66 @@ address { font-style: normal; }
 }
 
 /* ---------------------------------------------------------
-   [05] Arbeitsweise — breite Hallenansicht, vier Grundsätze
+   [05] Projekte — Referenzliste und Konstruktionspläne
    --------------------------------------------------------- */
-/* Referenzen (vorher „Arbeitsweise"): links Text und Projektliste, rechts der
-   Planstapel des gewählten Projekts. Er liegt ruhig da und fächert beim
-   Überfahren auf. Weitere Projekte kommen als neuer Listeneintrag plus Stapel
-   dazu; die Bereichsfilter baut main.js selbst. */
-.referenzen__raster {
+/* Zwei Stapel zum Durchblättern, daneben je eine Tafel mit den Angaben zum
+   obersten Blatt. data-rang (1 = oben) setzt main.js beim Blättern neu. */
+.referenzen { overflow-x: clip; }
+.referenzen__kopf {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-  align-items: center;
+  gap: clamp(1.4rem, 1rem + 4vw, 6rem);
+  align-items: end;
 }
-.referenzen__intro { max-width: 52ch; margin: 1.4rem 0 0; font-size: var(--lead); color: var(--grau); }
+.referenzen__intro { max-width: 52ch; margin: 0; font-size: var(--lead); color: var(--grau); }
 
-.projekte__filter { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
-.projekte__filter[hidden] { display: none; }
-.projekte__filter button {
-  min-height: 2.5rem;
-  padding: .4rem 1.05rem;
-  border: 1px solid var(--linie-2);
-  border-radius: 999px;
-  background: transparent;
-  font-size: .9rem;
-  cursor: pointer;
-  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s;
-}
-.projekte__filter button:hover { border-color: var(--tusche); }
-.projekte__filter button[aria-pressed="true"] { background: var(--tusche); border-color: var(--tusche); color: var(--papier); }
-
-.projekte { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); list-style: none; border-top: 1px solid var(--linie-2); }
-.projekt[hidden] { display: none; }
-.projekt__knopf {
+.block { margin-top: clamp(3.5rem, 2.4rem + 4.5vw, 7rem); }
+/* Roter Strich wie eine Markierung im Plan */
+.block__titel {
   position: relative;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--linie-2);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.block__titel::before { content: ""; position: absolute; left: 0; top: -2px; width: 5rem; height: 3px; background: var(--rot); }
+.block__raster {
   display: grid;
-  gap: .3rem;
-  width: 100%;
-  padding: 1.1rem 0 1.2rem;
-  border: 0;
-  border-bottom: 1px solid var(--linie-2);
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(2rem, 1rem + 5vw, 6rem);
+  align-items: center;
+  margin-top: clamp(1rem, .6rem + 1.5vw, 2rem);
 }
-/* Das gewählte Projekt bekommt oben einen roten Strich wie eine Markierung im Plan */
-.projekt__knopf::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -1px;
-  height: 2px;
-  background: var(--rot);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .4s var(--ease);
-}
-.projekt__knopf[aria-pressed="true"]::before { transform: scaleX(1); }
-.projekt__kopf { display: flex; align-items: center; gap: .8rem; }
-.projekt__nr { color: var(--grau); }
-.projekt__bereich { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--grau); }
-.projekt__titel { font-size: 1.3rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; color: var(--tusche-2); transition: color .25s var(--ease); }
-.projekt__text { font-size: .95rem; line-height: 1.45; color: var(--grau); }
-.projekt__knopf:hover .projekt__titel, .projekt__knopf[aria-pressed="true"] .projekt__titel { color: var(--tusche); }
-.projekt__knopf[aria-pressed="true"] .projekt__nr, .projekt__knopf[aria-pressed="true"] .projekt__bereich { color: var(--rot); }
-.referenzen__plaene .planstapel[hidden] { display: none; }
+.block__raster--gedreht { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.block__raster--gedreht .planstapel { order: 2; }
+.block__projekt { max-width: 40ch; margin: 0 0 clamp(1.8rem, 1rem + 2vw, 3rem); font-size: var(--lead); line-height: 1.5; color: var(--grau); }
+
+.tafel__kopf { margin: 0 0 .7rem; font-size: .85rem; font-weight: 600; color: var(--rot-text); }
+.tafel__titel { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
+.tafel__ort, .tafel__detail { margin: .7rem 0 0; font-size: var(--lead); line-height: 1.45; color: var(--grau); }
+.tafel__detail { margin-top: .2rem; }
+.tafel__ort:has(span:empty), .tafel__detail:empty { display: none; }
+/* Feste Höhe, damit die Pfeile beim Blättern nicht springen */
+.tafel__text { min-height: 13.5rem; }
+.tafel__text.is-neu > * { animation: tafel-neu .35s var(--ease); }
+@keyframes tafel-neu { from { opacity: 0; transform: translateY(8px); } }
+.tafel__leiste { display: flex; align-items: center; gap: .5rem; }
+.tafel__zahl { margin-left: .7rem; font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--grau); }
+.tafel__zahl b { font-weight: 600; color: var(--tusche); }
+.tafel__leiste .planfenster__knopf, .diashow .planfenster__knopf { width: 3rem; height: 3rem; }
 
 .planstapel { margin: 0; }
-.planstapel__buehne { position: relative; aspect-ratio: 1.18; }
+.planstapel__buehne { position: relative; aspect-ratio: 1.3; }
 .planblatt {
   --dreh: 0deg;
   --x: 0%;
   --y: 0%;
   position: absolute;
-  left: 9%;
-  top: 12%;
-  width: 82%;
+  left: 7%;
+  top: 9%;
+  width: 86%;
   aspect-ratio: 1.4142;
   padding: 0;
   overflow: hidden;
@@ -1116,71 +1104,159 @@ address { font-style: normal; }
   transform: translate(var(--x), var(--y)) rotate(var(--dreh));
   transform-origin: 50% 100%;
   translate: 0 0;
-  transition: transform .65s cubic-bezier(.2, .8, .2, 1), translate .35s var(--ease), box-shadow .35s var(--ease);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), translate .35s var(--ease), box-shadow .35s var(--ease);
 }
 .planblatt picture, .planblatt img { display: block; width: 100%; height: 100%; }
 .planblatt img { object-fit: cover; }
-/* Ruhelage: ein leicht verschobener Stapel, P-01 liegt oben */
-/* Gezählt vom obersten Blatt (im HTML zuletzt) nach unten — so liegt auch ein
-   Stapel mit zwei, drei oder sechs Blättern richtig. */
-.planblatt:nth-last-child(n+5) { --dreh: -9deg; --x: -4%; --y: 4%; }
-.planblatt:nth-last-child(4) { --dreh: -7deg; --x: -3%; --y: 3%; }
-.planblatt:nth-last-child(3) { --dreh: -3deg; --x: -1%; --y: 1.5%; }
-.planblatt:nth-last-child(2) { --dreh: 2.5deg; --x: 2%; --y: -.5%; }
-.planblatt:nth-last-child(1) { --dreh: -.5deg; }
-/* Aufgefächert — beim Überfahren und wenn ein Blatt den Tastaturfokus hat */
-/* Gemessen bei 1440 px: Mit ±15 % ragte das rechte Blatt über den Fensterrand
-   und das linke in die Textspalte — deshalb ±10 %. */
-.planstapel__buehne:hover .planblatt:nth-last-child(n+5), .planstapel__buehne:focus-within .planblatt:nth-last-child(n+5) { --dreh: -12deg; --x: -11%; --y: 4%; }
-.planstapel__buehne:hover .planblatt:nth-last-child(4), .planstapel__buehne:focus-within .planblatt:nth-last-child(4) { --dreh: -10deg; --x: -10%; --y: 3%; }
-.planstapel__buehne:hover .planblatt:nth-last-child(3), .planstapel__buehne:focus-within .planblatt:nth-last-child(3) { --dreh: -3.5deg; --x: -3.5%; --y: 0%; }
-.planstapel__buehne:hover .planblatt:nth-last-child(2), .planstapel__buehne:focus-within .planblatt:nth-last-child(2) { --dreh: 3.5deg; --x: 3.5%; --y: -1%; }
-.planstapel__buehne:hover .planblatt:nth-last-child(1), .planstapel__buehne:focus-within .planblatt:nth-last-child(1) { --dreh: 9deg; --x: 10%; --y: 2%; }
-.planblatt:hover, .planblatt:focus-visible { translate: 0 -5%; box-shadow: 0 2px 4px rgba(19, 19, 19, .1), 0 34px 50px -26px rgba(19, 19, 19, .6); }
+/* Ruhelage: ein leicht verschobener Stapel */
+.planblatt[data-rang="5"] { z-index: 0; --dreh: -8deg; --x: -3.5%; --y: 3%; box-shadow: none; }
+.planblatt[data-rang="4"] { z-index: 1; --dreh: -6deg; --x: -3%; --y: 2.5%; }
+.planblatt[data-rang="3"] { z-index: 2; --dreh: -3deg; --x: -1%; --y: 1.5%; }
+.planblatt[data-rang="2"] { z-index: 3; --dreh: 2.5deg; --x: 2%; --y: -.5%; }
+.planblatt[data-rang="1"] { z-index: 4; --dreh: -.5deg; }
+/* Mit Maus oder Tastatur öffnet sich der Stapel ein Stück */
+@media (hover: hover) {
+  .planstapel__buehne:hover .planblatt[data-rang="4"] { --dreh: -9deg; --x: -6%; --y: 3%; }
+  .planstapel__buehne:hover .planblatt[data-rang="3"] { --dreh: -5deg; --x: -3.5%; --y: 1%; }
+  .planstapel__buehne:hover .planblatt[data-rang="2"] { --dreh: 5deg; --x: 4.5%; --y: -1%; }
+  .planblatt[data-rang="1"]:hover { translate: 0 -2%; box-shadow: 0 2px 4px rgba(19, 19, 19, .1), 0 34px 50px -26px rgba(19, 19, 19, .6); }
+}
 .planblatt:focus-visible { outline: 2px solid var(--rot); outline-offset: 3px; }
+/* Blättern: Das oberste Blatt wird zur Seite gezogen und unten eingeschoben */
+.planblatt.is-weg { animation: blatt-weg .6s cubic-bezier(.45, .05, .25, 1); }
+.planblatt.is-her { animation: blatt-weg .6s cubic-bezier(.45, .05, .25, 1) reverse; }
+@keyframes blatt-weg {
+  0% { z-index: 6; transform: rotate(-.5deg); }
+  48% { z-index: 6; transform: translate(26%, -5%) rotate(8deg); }
+  52% { z-index: 0; transform: translate(26%, -5%) rotate(8deg); }
+  100% { z-index: 0; transform: translate(-3.5%, 3%) rotate(-8deg); }
+}
 .planblatt__etikett {
   position: absolute;
   left: 0;
   bottom: 0;
-  padding: .3rem .65rem;
+  padding: .35rem .7rem;
   background: var(--tusche);
   color: var(--papier);
-  font-size: .72rem;
+  font-size: .8rem;
   font-weight: 500;
   white-space: nowrap;
 }
 .planblatt__etikett b { margin-right: .3em; font-weight: 600; color: var(--rot-hell); }
-/* In Ruhelage würden sich die Etiketten der unteren Blätter überlappen:
-   Dort trägt nur das oberste eins, aufgefächert zeigen alle ihres. */
-.planblatt:not(:last-child) .planblatt__etikett { opacity: 0; transition: opacity .3s var(--ease); }
-.planstapel__buehne:hover .planblatt__etikett,
-.planstapel__buehne:focus-within .planblatt__etikett { opacity: 1; }
-@media (hover: none) {
-  .planblatt:not(:last-child) .planblatt__etikett { opacity: 1; }
-}
-.planstapel__text { display: grid; gap: .2rem; margin-top: 1.4rem; text-align: center; font-size: .92rem; color: var(--tusche-2); }
-.planstapel__hinweis { font-size: .8rem; color: var(--grau); }
+.planblatt:not([data-rang="1"]) .planblatt__etikett { opacity: 0; }
 
-/* Ohne Maus gibt es kein Überfahren: dort liegt der Stapel gleich leicht aufgefächert */
-@media (hover: none) {
-  .planblatt:nth-last-child(n+5) { --dreh: -11deg; --x: -10%; --y: 5%; }
-  .planblatt:nth-last-child(4) { --dreh: -9deg; --x: -9%; --y: 4%; }
-  .planblatt:nth-last-child(3) { --dreh: -3deg; --x: -3%; --y: 1%; }
-  .planblatt:nth-last-child(2) { --dreh: 3deg; --x: 3%; --y: -1%; }
-  .planblatt:nth-last-child(1) { --dreh: 8deg; --x: 9%; --y: 2%; }
+/* Alle Projekte als Liste */
+.liste67 { margin-top: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); }
+.projekte__filter { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.6rem; }
+.projekte__filter[hidden] { display: none; }
+.projekte__filter button {
+  min-height: 2.75rem;
+  padding: .4rem 1.1rem;
+  border: 1px solid var(--linie-2);
+  border-radius: 999px;
+  background: transparent;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s;
 }
+.projekte__filter button:hover { border-color: var(--tusche); }
+.projekte__filter button[aria-pressed="true"] { background: var(--tusche); border-color: var(--tusche); color: var(--papier); }
+.projekte__filter span { margin-left: .35em; opacity: .65; font-variant-numeric: tabular-nums; }
+.liste67__zeilen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 1rem + 4vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.liste67__zeilen li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  gap: .8rem;
+  align-items: baseline;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--linie-2);
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+.liste67__zeilen li[hidden] { display: none; }
+.liste67__nr { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--grau); }
+.liste67__ort { color: var(--grau); text-align: right; }
+.liste67__knopf {
+  padding: .45rem 0;
+  margin: -.45rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--rot);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .28em;
+  cursor: pointer;
+  transition: color .2s var(--ease);
+}
+.liste67__knopf svg { display: inline-block; vertical-align: baseline; width: 12px; height: 12px; margin-left: .5rem; color: var(--rot); transition: transform .2s var(--ease); }
+.liste67__knopf:hover { color: var(--rot-text); }
+.liste67__knopf:hover svg { transform: translateX(4px); }
+.liste67__mehr { margin-top: 1.8rem; padding-inline: 1.5rem; }
+.liste67__mehr[hidden] { display: none; }
+
 @media (max-width: 900px) {
-  .referenzen__raster { grid-template-columns: 1fr; }
-  .planstapel { width: 100%; max-width: 560px; margin-inline: auto; }
+  .referenzen__kopf, .block__raster, .block__raster--gedreht { grid-template-columns: minmax(0, 1fr); }
+  .block__raster--gedreht .planstapel { order: 0; }
+  .planstapel { width: 100%; max-width: 620px; margin-inline: auto; }
+  .tafel__text { min-height: 11.5rem; }
+  .liste67__zeilen { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .planblatt { left: 14%; width: 72%; }
+  .liste67__zeilen li { grid-template-columns: 1.7rem minmax(0, 1fr); gap: .1rem .6rem; }
+  .liste67__ort { grid-column: 2; text-align: left; }
+}
+
+/* ---------------------------------------------------------
+   Galerie — Baustellenfotos als Diashow
+   --------------------------------------------------------- */
+.diashow { margin-top: clamp(2rem, 1.4rem + 2vw, 3.5rem); }
+.diashow__buehne { position: relative; aspect-ratio: 2; overflow: hidden; background: #22211f; touch-action: pan-y; }
+.diashow__bild { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease); }
+.diashow__bild.is-da { opacity: 1; }
+.diashow__bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.diashow__leiste { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; }
+.diashow__text { margin: 0; font-size: var(--lead); line-height: 1.4; }
+.diashow__text b { margin-right: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--auf-beton-grau); }
+.diashow__knoepfe { display: flex; gap: .4rem; flex-shrink: 0; }
+.diashow .planfenster__knopf { border-color: var(--auf-beton-grau); color: var(--auf-beton); }
+.diashow .planfenster__knopf:hover { background: var(--auf-beton); border-color: var(--auf-beton); color: var(--tusche); }
+.diashow .planfenster__knopf[hidden] { display: none; }
+.diashow__knoepfe .ds-los, .is-angehalten .ds-halt { display: none; }
+.is-angehalten .diashow__knoepfe .ds-los { display: block; }
+.diashow__klein-reihe { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .5rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.diashow__klein { position: relative; display: block; overflow: hidden; }
+.diashow__klein img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; opacity: .55; transition: opacity .2s var(--ease); }
+.diashow__klein:hover img, .diashow__klein[aria-current] img { opacity: 1; }
+.diashow__klein:focus-visible { outline: 2px solid var(--rot-hell); outline-offset: 2px; }
+.diashow__klein::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--rot-hell); transform: scaleX(0); transform-origin: left; }
+.diashow__klein[aria-current]::after { transform: none; }
+/* Der rote Strich läuft mit, solange die Diashow von selbst weiterblättert */
+.is-laeuft .diashow__klein[aria-current]::after { animation: ds-zeit var(--ds-dauer, 6s) linear; }
+@keyframes ds-zeit { from { transform: scaleX(0); } }
+@media (max-width: 900px) {
+  .diashow__buehne { aspect-ratio: 1.5; margin-inline: calc(var(--pad-x) * -1); }
+  .diashow__klein-reihe { display: flex; margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); overflow-x: auto; scrollbar-width: none; }
+  .diashow__klein-reihe li { flex: 0 0 6.2rem; }
+}
+@media (max-width: 520px) {
+  .diashow__leiste { align-items: flex-start; }
+  .diashow__text b { display: block; font-size: .95rem; }
 }
 
 .planfenster {
   /* Breite aus der verfügbaren Höhe abgeleitet: So passt das ganze Blatt
      immer auf den Bildschirm, ohne Rand oder Anschnitt. */
-  width: min(1320px, 94vw, calc((92vh - 3.8rem) * 1.4142));
+  width: min(1320px, 94vw, calc((92vh - 3.8rem) * var(--format, 1.4142)));
   max-width: none;
   max-height: 94vh;
   padding: 0;
@@ -1773,9 +1849,6 @@ body.fenster-offen { overflow: hidden; }
 .fehlerseite__hilfe a { color: var(--tusche); text-decoration: none; border-bottom: 1px solid var(--linie-2); }
 .fehlerseite__hilfe a:hover { color: var(--rot-text); }
 
-.projekt__daten { display: block; margin-top: .7rem; color: var(--grau); font-size: .9rem; line-height: 1.5; }
-.projekt__daten span { display: block; }
-.projekt__daten b { color: var(--tusche-2); font-weight: 500; margin-right: .4rem; }
 
 /* ---------------------------------------------------------
    Partnerbüro — ruhiger Block unter der Haltung

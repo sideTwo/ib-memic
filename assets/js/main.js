@@ -326,76 +326,190 @@
   /* ---------- Pläne: Karte öffnet das ganze Blatt ----------
      Das große Blatt wird erst beim Öffnen geladen. Im Fenster blättern die
      Pfeile (auch die Pfeiltasten), Escape schließt. Die Lupe gibt es nur im
-     Fenster und nur mit Maus; sie lädt die 2800-px-Fassung erst beim ersten
+     Fenster und nur mit Maus; sie lädt die große Fassung erst beim ersten
      Überfahren. Auf dem Stapel selbst ist bewusst keine Lupe. */
-  /* ---------- Referenzen: Projekte umschalten und filtern ----------
-     Jedes Projekt hat einen Eintrag in der Liste und einen eigenen Planstapel,
-     verbunden über data-projekt. Filterknöpfe für die Bereiche (data-bereich)
-     entstehen hier von selbst, sobald mindestens zwei Bereiche vorkommen. */
-  var projektKnoepfe = Array.prototype.slice.call(document.querySelectorAll(".projekt__knopf[data-projekt]"));
-  var projektStapel = Array.prototype.slice.call(document.querySelectorAll(".planstapel[data-projekt]"));
+  /* ---------- Projekte: Stapel durchblättern ----------
+     data-rang 1 liegt oben, ab 5 liegen alle Blätter gemeinsam darunter. Die
+     Tafel daneben zeigt immer die Angaben des obersten Blatts. */
+  var liste = function (wahl, wo) { return Array.prototype.slice.call((wo || document).querySelectorAll(wahl)); };
 
-  var zeigeProjekt = function (name) {
-    projektKnoepfe.forEach(function (k) {
-      k.setAttribute("aria-pressed", k.getAttribute("data-projekt") === name ? "true" : "false");
+  liste("[data-stapel]").forEach(function (block) {
+    var blaetter = liste(".planblatt", block);
+    var tafel = block.querySelector("[data-tafel]");
+    if (!blaetter.length || !tafel) return;
+    var text = tafel.querySelector(".tafel__text");
+    var oben = 0;
+
+    var stelle = function (ziel, richtung) {
+      var vorher = oben;
+      oben = (ziel + blaetter.length) % blaetter.length;
+      if (oben === vorher) return;
+      blaetter.forEach(function (b, i) {
+        b.setAttribute("data-rang", Math.min(5, (i - oben + blaetter.length) % blaetter.length + 1));
+        b.classList.remove("is-weg", "is-her");
+      });
+      var b = blaetter[oben];
+      if (!reduceMotion && richtung) {
+        void block.offsetWidth; // Animation bei schnellem Klicken neu starten
+        if (richtung > 0) blaetter[vorher].classList.add("is-weg"); else b.classList.add("is-her");
+      }
+      ["kopf", "titel", "ort", "detail"].forEach(function (f) {
+        tafel.querySelector("[data-t-" + f + "]").textContent = b.getAttribute("data-" + f) || "";
+      });
+      tafel.querySelector("[data-t-zahl]").textContent = oben + 1;
+      if (!reduceMotion) {
+        text.classList.remove("is-neu");
+        void text.offsetWidth;
+        text.classList.add("is-neu");
+      }
+    };
+    blaetter.forEach(function (b, i) {
+      b.addEventListener("animationend", function (e) { if (e.target === b) b.classList.remove("is-weg", "is-her"); });
+      // Verdeckte Blätter nicht einzeln mit Tab ansteuern, dafür sind die Pfeile da
+      b.zeigeOben = function () { stelle(i, 0); };
     });
-    projektStapel.forEach(function (s) { s.hidden = s.getAttribute("data-projekt") !== name; });
-  };
-
-  projektKnoepfe.forEach(function (k) {
-    k.addEventListener("click", function () { zeigeProjekt(k.getAttribute("data-projekt")); });
+    var tabs = function () { blaetter.forEach(function (b, i) { b.tabIndex = i === oben ? 0 : -1; }); };
+    tabs();
+    var schritt = function (r) { stelle(oben + r, r); tabs(); };
+    liste("[data-stapel-schritt]", block).forEach(function (k) {
+      k.addEventListener("click", function () { schritt(Number(k.getAttribute("data-stapel-schritt"))); });
+    });
+    wischen(block.querySelector(".planstapel__buehne"), schritt);
+    block.tabsNeu = tabs;
   });
 
-  var filterLeiste = document.querySelector("[data-projekte-filter]");
-  if (filterLeiste && projektKnoepfe.length) {
-    var bereiche = [];
-    projektKnoepfe.forEach(function (k) {
-      var b = k.closest(".projekt").getAttribute("data-bereich");
-      if (b && bereiche.indexOf(b) === -1) bereiche.push(b);
+  /* Wischen am Handy: rechts/links blättert, senkrecht scrollt die Seite */
+  function wischen(el, schritt) {
+    var x = 0, y = 0;
+    el.addEventListener("touchstart", function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.cancelable) e.preventDefault(); // sonst öffnet das Wischen zusätzlich das Blatt
+      schritt(dx < 0 ? 1 : -1);
     });
-    if (bereiche.length > 1) {
-      ["Alle"].concat(bereiche).forEach(function (bereich, i) {
-        var knopf = document.createElement("button");
-        knopf.type = "button";
-        knopf.textContent = bereich;
-        knopf.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-        knopf.addEventListener("click", function () {
-          filterLeiste.querySelectorAll("button").forEach(function (x) {
-            x.setAttribute("aria-pressed", x === knopf ? "true" : "false");
-          });
-          var erstes = null;
-          projektKnoepfe.forEach(function (k) {
-            var li = k.closest(".projekt");
-            var passt = bereich === "Alle" || li.getAttribute("data-bereich") === bereich;
-            li.hidden = !passt;
-            if (passt && !erstes) erstes = k;
-          });
-          // Ist das gewählte Projekt weggefiltert, das erste passende zeigen
-          var aktiv = projektKnoepfe.filter(function (k) {
-            return k.getAttribute("aria-pressed") === "true" && !k.closest(".projekt").hidden;
-          })[0];
-          if (!aktiv && erstes) zeigeProjekt(erstes.getAttribute("data-projekt"));
-        });
-        filterLeiste.appendChild(knopf);
-      });
-      filterLeiste.hidden = false;
-    }
   }
 
-  if (projektKnoepfe.length) {
-    var startProjekt = projektKnoepfe.filter(function (k) { return k.getAttribute("aria-pressed") === "true"; })[0] || projektKnoepfe[0];
-    zeigeProjekt(startProjekt.getAttribute("data-projekt"));
+  /* ---------- Projekte: Liste filtern und aufklappen ----------
+     Ohne JavaScript stehen alle Projekte offen da. */
+  var projektListe = document.querySelector("[data-liste]");
+  if (projektListe) {
+    var zeilen = liste("li", projektListe);
+    var filter = projektListe.querySelector("[data-liste-filter]");
+    var mehr = projektListe.querySelector("[data-liste-mehr]");
+    var KURZ = window.matchMedia("(max-width: 900px)").matches ? 8 : 12;
+    var bereich = "Alle", offen = false;
+    var zeigeListe = function () {
+      var passend = zeilen.filter(function (z) { return bereich === "Alle" || z.getAttribute("data-bereich") === bereich; });
+      zeilen.forEach(function (z) { z.hidden = true; });
+      passend.forEach(function (z, i) { z.hidden = !offen && i >= KURZ; });
+      mehr.hidden = passend.length <= KURZ;
+      mehr.setAttribute("aria-expanded", offen ? "true" : "false");
+      mehr.textContent = offen ? "Weniger zeigen" : "Alle " + passend.length + " Projekte zeigen";
+    };
+    var bereiche = ["Alle"];
+    zeilen.forEach(function (z) { var b = z.getAttribute("data-bereich"); if (bereiche.indexOf(b) < 0) bereiche.push(b); });
+    bereiche.forEach(function (b) {
+      var k = document.createElement("button");
+      k.type = "button";
+      k.textContent = b;
+      var n = document.createElement("span");
+      n.textContent = b === "Alle" ? zeilen.length : zeilen.filter(function (z) { return z.getAttribute("data-bereich") === b; }).length;
+      k.appendChild(n);
+      k.setAttribute("aria-pressed", b === "Alle" ? "true" : "false");
+      k.addEventListener("click", function () {
+        liste("button", filter).forEach(function (x) { x.setAttribute("aria-pressed", x === k ? "true" : "false"); });
+        bereich = b; offen = false; zeigeListe();
+      });
+      filter.appendChild(k);
+    });
+    filter.hidden = false;
+    mehr.addEventListener("click", function () {
+      offen = !offen; zeigeListe();
+      if (!offen) filter.scrollIntoView({ block: "center" });
+    });
+    zeigeListe();
+  }
+
+  /* ---------- Galerie: Diashow ----------
+     Läuft nur, solange sie zu sehen ist, und hält bei Maus oder Tastatur an.
+     Bei „Bewegung reduzieren“ blättert sie nicht von selbst. */
+  var show = document.querySelector("[data-diashow]");
+  if (show) {
+    var DAUER = 6000;
+    var klein = liste(".diashow__klein", show);
+    var dsBuehne = show.querySelector("[data-ds-buehne]");
+    var reihe = show.querySelector("[data-ds-reihe]");
+    var pause = show.querySelector("[data-ds-pause]");
+    var muster = dsBuehne.querySelector(".diashow__bild");
+    var bildNr = 0, uhr = 0, sichtbar = false, ruht = false, angehalten = reduceMotion;
+    show.style.setProperty("--ds-dauer", DAUER + "ms");
+
+    var baueBild = function (i) {
+      var p = muster.cloneNode(true), basis = klein[i].getAttribute("data-bild");
+      p.classList.remove("is-da");
+      p.querySelectorAll("source").forEach(function (s) {
+        var art = s.type === "image/avif" ? "avif" : "webp";
+        s.srcset = basis + "-900." + art + " 900w, " + basis + "-1800." + art + " 1800w";
+      });
+      var img = p.querySelector("img");
+      img.loading = "eager";
+      img.alt = klein[i].getAttribute("data-text");
+      img.src = basis + "-900.jpg";
+      return p;
+    };
+    var bilder = [muster];
+    var hole = function (i) { return bilder[i] || (bilder[i] = baueBild(i)); };
+
+    var takt = function () {
+      clearTimeout(uhr);
+      var laeuft = sichtbar && !ruht && !angehalten;
+      show.classList.toggle("is-laeuft", laeuft);
+      if (laeuft) uhr = setTimeout(function () { zeigeBild(bildNr + 1); }, DAUER);
+    };
+    var zeigeBild = function (i) {
+      bildNr = (i + klein.length) % klein.length;
+      var nr = bildNr, p = hole(nr), img = p.querySelector("img");
+      if (!p.parentNode) dsBuehne.appendChild(p);
+      var blende = function () {
+        if (nr !== bildNr) return;
+        void p.offsetWidth;
+        bilder.forEach(function (b) { b.classList.toggle("is-da", b === p); });
+      };
+      if (img.decode) img.decode().then(blende, blende); else blende();
+      klein.forEach(function (k, n) { if (n === nr) k.setAttribute("aria-current", "true"); else k.removeAttribute("aria-current"); });
+      if (reihe.scrollWidth > reihe.clientWidth) {
+        var li = klein[nr].parentNode;
+        reihe.scrollTo({ left: li.offsetLeft - reihe.offsetLeft - (reihe.clientWidth - li.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      show.querySelector("[data-ds-zahl]").textContent = nr + 1;
+      show.querySelector("[data-ds-text]").textContent = klein[nr].getAttribute("data-text");
+      takt();
+    };
+    klein.forEach(function (k, i) { k.addEventListener("click", function (e) { e.preventDefault(); zeigeBild(i); }); });
+    liste("[data-ds-schritt]", show).forEach(function (k) {
+      k.addEventListener("click", function () { zeigeBild(bildNr + Number(k.getAttribute("data-ds-schritt"))); });
+    });
+    wischen(dsBuehne, function (r) { zeigeBild(bildNr + r); });
+    var zeigePause = function () {
+      show.classList.toggle("is-angehalten", angehalten);
+      pause.setAttribute("aria-label", angehalten ? "Diashow abspielen" : "Diashow anhalten");
+      takt();
+    };
+    pause.hidden = false;
+    pause.addEventListener("click", function () { angehalten = !angehalten; ruht = false; zeigePause(); });
+    dsBuehne.addEventListener("mouseenter", function () { ruht = true; takt(); });
+    dsBuehne.addEventListener("mouseleave", function () { ruht = false; takt(); });
+    show.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible") && e.target !== pause) { ruht = true; takt(); } });
+    show.addEventListener("focusout", function () { ruht = false; takt(); });
+    if (hatIO) new IntersectionObserver(function (e) { sichtbar = e[e.length - 1].isIntersecting; takt(); }, { threshold: .35 }).observe(dsBuehne);
+    zeigePause();
   }
 
   // Alle Blätter aller Stapel. Im Fenster wird nur innerhalb des Stapels
-  // geblättert, zu dem das angeklickte Blatt gehört — sortiert nach Plannummer,
-  // weil das oberste Blatt im HTML zuletzt steht.
-  var planKarten = Array.prototype.slice.call(document.querySelectorAll(".planblatt[data-voll]"));
-  var blaetterVon = function (karte) {
-    var stapel = karte.closest(".planstapel") || document;
-    return Array.prototype.slice.call(stapel.querySelectorAll(".planblatt[data-voll]"))
-      .sort(function (a, b) { return a.getAttribute("data-nr").localeCompare(b.getAttribute("data-nr")); });
-  };
+  // geblättert, zu dem das angeklickte Blatt gehört, in derselben Reihenfolge.
+  var planKarten = liste(".planblatt[data-voll]");
+  var blaetterVon = function (karte) { return liste(".planblatt[data-voll]", karte.closest(".planstapel") || document); };
   var planfenster = document.getElementById("planfenster");
 
   if (planKarten.length && planfenster && typeof planfenster.showModal === "function") {
@@ -414,25 +528,33 @@
       var karte = aktuelleBlaetter[pfIndex];
       var basis = karte.getAttribute("data-voll");
       pfBild.removeAttribute("srcset");
-      pfBild.sizes = "(max-width: 560px) 900px, 94vw";
-      pfBild.srcset = basis + "-1400.webp 1400w, " + basis + "-2800.webp 2800w";
-      pfBild.src = basis + "-1400.webp";
+      var format = Number(karte.getAttribute("data-format")) || 1.4142;
+      planfenster.style.setProperty("--format", format); // Bewehrungspläne sind breiter als DIN-Blätter
+      pfBild.width = 1800;
+      pfBild.height = Math.round(1800 / format);
+      pfBild.src = basis + "-gross.webp";
       pfBild.alt = karte.getAttribute("data-alt");
       pfNr.textContent = karte.getAttribute("data-nr");
       pfTitel.textContent = karte.getAttribute("data-titel");
-      pfLink.href = basis + "-2800.jpg";
-      pfLupeBild = basis + "-2800.webp";
+      pfLink.href = basis + "-riesig.webp";
+      pfLupeBild = basis + "-riesig.webp";
       if (pfLupe) pfLupe.style.backgroundImage = "";
       if (pfRahmen) pfRahmen.classList.remove("is-lupe");
     };
 
-    planKarten.forEach(function (karte) {
-      karte.addEventListener("click", function () {
+    var pfAusloeser = null;
+    var oeffne = function (karte, ausloeser) {
+        pfAusloeser = ausloeser;
         aktuelleBlaetter = blaetterVon(karte);
         zeigePlan(aktuelleBlaetter.indexOf(karte));
         planfenster.showModal();
         document.body.classList.add("fenster-offen");
-      });
+    };
+    planKarten.forEach(function (karte) { karte.addEventListener("click", function () { oeffne(karte, null); }); });
+    // Zeilen der Projektliste mit eigenem Blatt
+    liste("[data-blatt]").forEach(function (knopf) {
+      var karte = document.querySelector('#referenzliste .planblatt[data-nr="' + knopf.getAttribute("data-blatt") + '"]');
+      if (karte) knopf.addEventListener("click", function () { oeffne(karte, knopf); });
     });
     // Die Seite darf nach dem Schließen nie gesperrt bleiben. Das „close"-
     // Ereignis kommt erst verzögert — deshalb räumen Schließen-Knopf und
@@ -440,7 +562,10 @@
     var nachDemSchliessen = function () {
       if (!document.body.classList.contains("fenster-offen")) return;
       document.body.classList.remove("fenster-offen");
-      if (aktuelleBlaetter[pfIndex]) aktuelleBlaetter[pfIndex].focus();
+      // Das zuletzt angesehene Blatt liegt danach oben auf dem Stapel
+      var karte = aktuelleBlaetter[pfIndex];
+      if (karte && karte.zeigeOben) { karte.zeigeOben(); karte.closest("[data-stapel]").tabsNeu(); }
+      if (pfAusloeser) pfAusloeser.focus(); else if (karte) karte.focus({ preventScroll: true });
     };
     var schliesseFenster = function () {
       if (planfenster.open) planfenster.close();
@@ -482,7 +607,7 @@
     // Sehr alte Browser ohne <dialog>: das große Blatt einfach in neuem Tab
     planKarten.forEach(function (karte) {
       karte.addEventListener("click", function () {
-        window.open(karte.getAttribute("data-voll") + "-2800.jpg", "_blank", "noopener");
+        window.open(karte.getAttribute("data-voll") + "-riesig.webp", "_blank", "noopener");
       });
     });
   }
